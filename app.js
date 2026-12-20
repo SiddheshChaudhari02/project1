@@ -127,6 +127,10 @@ app.use("/listings",listingsRouter);
 app.use("/listings/:id/reviews",reviewsRouter);
 app.use("/",userRouter)
 
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
+
 app.get("/demouser",async(req,res)=>{
   let fakeUser = new User({
     email:"student@gmail.com",
