@@ -3,27 +3,19 @@ const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 const mapToken=process.env.MAP_TOKEN;
 const geocodingClient = mbxGeocoding({ accessToken: mapToken });
 
-// module.exports.index=async(req,res)=>{
-//     const allListings=await Listing.find()
+module.exports.index=async(req,res)=>{
+    const allListings=await Listing.find()
 
-//     console.log("Total listings:", allListings.length);
+    console.log("Total listings:", allListings.length);
 
-//     if (allListings.length > 0) {
-//         console.log("Image from database:", allListings[0].image);
-//     }
-    
-//     res.render("listings/index.ejs",{allListings})
-// }
-
-module.exports.index = async (req, res) => {
-    try {
-        const allListings = await Listing.find();
-        res.json(allListings);
-    } catch (err) {
-        console.error(err);
-        res.status(500).send(err.stack);
+    if (allListings.length > 0) {
+        console.log("Image from database:", allListings[0].image);
     }
-};
+    
+    res.render("listings/index.ejs",{allListings})
+}
+
+
 
 module.exports.showListings=async (req, res) => {
   let { id } = req.params;
