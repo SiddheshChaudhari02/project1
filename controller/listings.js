@@ -15,31 +15,58 @@ const geocodingClient = mbxGeocoding({ accessToken: mapToken });
 //     res.render("listings/index.ejs",{allListings})
 // }
 
+// module.exports.index = async (req, res) => {
+//     const { category } = req.query;
+
+//     let allListings;
+
+//     if (category) {
+//         allListings = await Listing.find({ category });
+//     } else {
+//         allListings = await Listing.find({});
+//     }
+
+//     console.log("Category:", category);
+//     console.log("Total listings:", allListings.length);
+
+//     if (allListings.length > 0) {
+//         console.log("Image from database:", allListings[0].image);
+//     }
+
+//     res.render("listings/index.ejs", {
+//         allListings,
+//         category
+//     });
+// };
+
 module.exports.index = async (req, res) => {
-    const { category } = req.query;
+    const { category, search } = req.query;
 
-    let allListings;
+    let query = {};
 
+    // Category Filter
     if (category) {
-        allListings = await Listing.find({ category });
-    } else {
-        allListings = await Listing.find({});
+        query.category = category;
     }
 
-    console.log("Category:", category);
-    console.log("Total listings:", allListings.length);
-
-    if (allListings.length > 0) {
-        console.log("Image from database:", allListings[0].image);
+    // Search Filter
+    if (search) {
+        query.$or = [
+            { title: { $regex: search, $options: "i" } },
+            { location: { $regex: search, $options: "i" } },
+            { country: { $regex: search, $options: "i" } },
+            { category: { $regex: search, $options: "i" } }
+        ];
     }
+
+    const allListings = await Listing.find(query);
 
     res.render("listings/index.ejs", {
         allListings,
-        category
+        category,
+        search
     });
 };
-
-
 
 module.exports.showListings=async (req, res) => {
   let { id } = req.params;
