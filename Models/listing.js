@@ -14,6 +14,23 @@ const listingSchema = new Schema({
     price:Number,
     location:String,
     country:String,
+     category:{
+        type:String,
+        enum:[
+            "Trending",
+            "Rooms",
+            "Iconic Cities",
+            "Mountain",
+            "Amazing Pools",
+            "Castle",
+            "Camping",
+            "Farms",
+            "Arctic",
+            "Domes",
+            "Boats"
+        ],
+        default:"Trending"
+    },
     review:[
         {
             type:Schema.Types.ObjectId,
@@ -26,7 +43,7 @@ const listingSchema = new Schema({
     },
     coordinates:{
         type:[Number],
-        requires:true
+        required:true
     },
     geometry:{
     

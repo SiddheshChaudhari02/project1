@@ -7,6 +7,22 @@ const listingSchema= Joi.object({
        location:Joi.string().required(),
        country:Joi.string().required(),
        price:Joi.number().required(),
+        category: Joi.string()
+            .valid(
+                "Trending",
+                "Rooms",
+                "Iconic Cities",
+                "Mountain",
+                "Castle",
+                "Amazing Pools",
+                "Camping",
+                "Farms",
+                "Arctic",
+                "Domes",
+                "Boats"
+            )
+            .required()
+
       
     }).required()
 })

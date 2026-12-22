@@ -3,17 +3,41 @@ const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 const mapToken=process.env.MAP_TOKEN;
 const geocodingClient = mbxGeocoding({ accessToken: mapToken });
 
-module.exports.index=async(req,res)=>{
-    const allListings=await Listing.find()
+// module.exports.index=async(req,res)=>{
+//     const allListings=await Listing.find()
 
+//     console.log("Total listings:", allListings.length);
+
+//     if (allListings.length > 0) {
+//         console.log("Image from database:", allListings[0].image);
+//     }
+    
+//     res.render("listings/index.ejs",{allListings})
+// }
+
+module.exports.index = async (req, res) => {
+    const { category } = req.query;
+
+    let allListings;
+
+    if (category) {
+        allListings = await Listing.find({ category });
+    } else {
+        allListings = await Listing.find({});
+    }
+
+    console.log("Category:", category);
     console.log("Total listings:", allListings.length);
 
     if (allListings.length > 0) {
         console.log("Image from database:", allListings[0].image);
     }
-    
-    res.render("listings/index.ejs",{allListings})
-}
+
+    res.render("listings/index.ejs", {
+        allListings,
+        category
+    });
+};
 
 
 
@@ -33,8 +57,15 @@ module.exports.showListings=async (req, res) => {
 };
 
 module.exports.createListings=async (req, res,next) => {
-   console.log("BODY:", req.body);
-    console.log("FILE:", req.file);
+  //  console.log("BODY:", req.body);
+  //   console.log("FILE:", req.file);
+
+  console.log("=================================");
+   console.log("req.body =", req.body);
+   console.log("req.body.listing =", req.body.listing);
+   console.log("Selected Category =", req.body.listing.category);
+   console.log("FILE =", req.file);
+   console.log("=================================");
 
         if (!req.file) {
         return res.send("No file received by Multer");
